@@ -1,4 +1,5 @@
 Welcome to the skills_map wiki!
 
-[[Matrix.md]](Matrix.md)
+## Math
+- [Matrix](Matrix)
 
