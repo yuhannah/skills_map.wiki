@@ -42,4 +42,6 @@ Welcome to the skills_map wiki!
 
 ## 版本管理
 
+- [Git](git)
+
 - [SVN](svn)
