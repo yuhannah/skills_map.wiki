@@ -17,9 +17,9 @@ getconf LONG_BIT
 
 如果结果是 64 表示该系统是 64 位的，如果结果是 32 则表示系统是 32 位的。
 
-## 查询 ubuntu 系统自带的 CMake 版本
+## 查询当前 CMake 版本
 
-在终端中输入：
+在  ubuntu 系统上安装 CMake，版本一般会低于最新版本：
 
 ```shell
 cmake --version
