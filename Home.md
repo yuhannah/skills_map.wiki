@@ -27,10 +27,19 @@ Welcome to the skills_map wiki!
 - [Linux 下创建/删除软链接](soft_link)
 - [ubuntu 系统添加/删除源（以 Git 为例）](add_ppa)
 
-## Debug
-
-- [调试九法]
-
 ## Eigen
 
-- [eigen vs matlab]
+- [Eigen vs Matlab](eigen_vs_matlab)
+
+## Glog
+
+- [Glog 说明](glog)
+
+## Markdown
+
+- [Markdown 语法](mathjax_cmdeditor)
+- [Markdown(GFM)](markdown(GFM))
+
+## 版本管理
+
+- [SVN](svn)
