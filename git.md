@@ -1,50 +1,78 @@
 # Git 常用命令
 
-## 配置工具 Configure tooling
-
-### 查看配置
+## 配置工具
 
 ```shell
-git config --list
-```
-
-### 全局配置 Global config
-
-单用户时，为所有仓库配置全局信息：
-
-(1) Sets the name you want attached to your commit transactions(操作)
-
-```shell
+git config --list # 查看所有配置
+# 全局配置（单用户时为所有仓库配置）
 git config --global user.name "[name]"
 git config --global user.email "[email address]"
-```
-
-(2) Enables helpful colorization of command line output(彩色命令行输出)
-
-```shell
-git config --global color.ui auto
-```
-
-(3) 删除全局配置
-
-```shell
-git config --global --unset user.name
-```
-
-(4) 编辑全局配置文件
-
-```shell
-git config --global --edit
-```
-
-### 局部配置 Local config
-
-当在同一台电脑上有多个 git 用户时，为避免混乱，在**各自的仓库**下配置局部信息：
-
-```shell
+git config --global color.ui auto # 彩色命令行输出
+git config --global --unset user.name # 删除全局配置
+git config --global --edit # 编辑全局配置文件
+# 局部配置（多用户时在**各自的仓库**下配置）
 git config --local user.name "[name]"
 git config --local user.email "[email address]"
 ```
+
+## 创建仓库
+
+```shell
+# 在本地创建仓库并连接远程空仓库
+git init # 初始化仓库，在当前目录下生成 .git 文件夹
+git remote add origin [url] # 链接到一个**空的远程仓库** 
+# 拉取一个远程仓库到本地
+git clone [url] # 克隆一个现有的远程仓库到当前目录下，不改名
+git clone [url] newname # 克隆一个现有的远程仓库到当前目录下，改名
+```
+
+## 查看/添加/删除/修改仓库
+
+```shell
+git remote show origin # 查看当前仓库地址
+git remote # 查看当前的远程仓库
+git remote -v # 列出当前远程仓库的详细信息 [url]
+# 添加仓库
+git remote add [shortname] [url] # 添加远程仓库
+git remote add origin [url]
+# 删除仓库
+git remote rm [name]
+```
+
+远程仓库改了名称，本地和远程的代码没有任何改变：
+
+```shell
+# 方法一：在本地修改远程仓库的地址
+git remote set-url origin newAddress
+# 方法二：先删除，后添加
+git remote rm origin
+git remote add origin newAddress
+```
+
+##  查看状态
+
+```shell
+git status
+```
+
+## 新建文档
+
+```shell
+touch filename
+```
+
+## 退出 vim 编辑器
+
+```shell
+# 先按 ESC
+:q! # 强制退出不保存
+:q # 退出不保存
+:wq # 退出并保存后面也可以加个!
+```
+
+
+
+
 
 ## 分支 Branches
 
@@ -85,7 +113,7 @@ git branch -D [branch-name] # 强行删除分支
 gitk # 将以图形方式很好地显示结果历史记录
 ```
 
-## 进行更改 Make changes
+## 进行更改
 
 (1) 查看日志
 
@@ -113,7 +141,8 @@ git show [commit]
 (4) Snapshots(快照处理) the file in preparation for versioning
 
 ```shell
-git add [file]
+git add [file] # 添加文件
+git add . # 添加全部提交内容
 ```
 
 (5) Records(记录) file snapshots permanently in version history
@@ -146,30 +175,6 @@ git reset --hard [commit]
 
 > CAUTION! Changing history can have nasty side effects(不良后果). If you need to change commits that exist on GitHub (the remote), proceed with caution. If you need help, reach out at github.community or contact support.
 
-## 创建仓库 Create repositories
-
-When starting out with a new repository, you only need to do it once; either locally, then push to GitHub, or by cloning an existing repository.
-
-### 在本地创建仓库并连接远程空仓库
-
-```shell
-git init
-```
-
-After using the `git init` command, link the local repository to an **empty** GitHub repository using the following command:
-
-```shell
-git remote add origin [url]
-```
-
-### 拉取一个远程仓库到本地
-
-Clone (download) a repository that already exists on GitHub, including all of the files, branches, and commits
-
-```shell
-git clone [url]
-```
-
 ## The .gitignore file
 
 Sometimes it may be a good idea to exclude files from being tracked with Git. This is typically done in a special file named `.gitignore`. You can find helpful templates for `.gitignore` files at [github.com/github/gitignore](https://github.com/github/gitignore).
@@ -194,6 +199,8 @@ git merge
 
 ```shell
 git push
+git push <远程主机名> <本地分支名>:<远程分支名>
+git push -u origin master # 第一次要用-u 以后不需要
 ```
 
 (4) Updates your current local working branch with all new commits from the corresponding remote branch on GitHub. `git pull` is a combination of `git fetch` and `git merge`
@@ -201,6 +208,24 @@ git push
 ```shell
 git pull
 ```
+
+
+
+
+
+
+
+```shell
+git stash # 将没有提交的修改暂存到 stash 中
+git checkout . # 撤除本地没有提交的修改
+# 回到稳定版本，撤销未提交的修改，删除 untrack files
+git reset --hard commit_id  # 不保留未提交的修改
+git reset --soft commit_id  # 默认方式，保留未提交的修改
+```
+
+
+
+
 
 ## 辅助命令
 
@@ -225,51 +250,6 @@ git help log
 
 
 
-
-这种情况适用于本地和远程的代码没得任何问题，就是远程仓库改了个名称，直接在本地修改远程仓库地址即可：
-
-**git remote set-url origin newAddress**
-
-另外还可以先删除，然后添加地址：
-
-**git remote rm origin**
-
-**git remote add origin newAddress**
-
-
-
-## 1.查看当前仓库地址
-
-```
-git remote show origin
-```
-
-
-
-# git之删除untrack files
-
-有时候，在修改程序，发现自己写乱了，想要reset到之前的稳定版本，并且撤销那些未提交的修改， 同时删除untrack files。
-
-- 退回版本
-
-```
-git reset --hard commit_id  //不保留未提交的修改
-git reset --soft commit_id  //默认方式，保留未提交的修改
-```
-
-- 撤除本地没有提交的修改
-
-```
-git checkout .
-```
-
-- 将没有提交的修改暂存到stash中
-
-```
-git stash
-```
-
-在实际中，使用reset后，会有一些untrack files， 使用git checkout .是不能删除这些文件的。
 
 
 
