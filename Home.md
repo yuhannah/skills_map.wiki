@@ -4,6 +4,7 @@ Welcome to the skills_map wiki!
 - [矩阵基础](matrix)
 - [矩阵求导](matrix_gredient)
 - [稀疏矩阵](sparse_matrix)
+- [视觉SLAM十四讲-李群李代数-习题解答](lie_group_homework)
 - [refs](math_refs)
 
 ## Libs
@@ -41,3 +42,10 @@ Welcome to the skills_map wiki!
 - [Vim](vim_command)
 - [Markdown 语法](mathjax_command)
 - [Markdown(GFM)](markdown(GFM))
+
+## Filters
+
+- [卡尔曼滤波原理](kalman_filter)
+- [卡尔曼滤波代码](kalman_filter_code)
+- [卡尔曼滤波参考](kalman_filter_refs)
+- [refs](filter_refs)
