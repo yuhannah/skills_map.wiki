@@ -3,18 +3,16 @@ Welcome to the skills_map wiki!
 ## Math
 - [矩阵基础](matrix)
 - [矩阵求导](matrix_gredient)
-
-## MRPT
-
-- [MRPT 安装](mrpt_install)
-
-## ROS
-
-- [ROS 安装](ros_install)
+- [稀疏矩阵](sparse_matrix)
+- [refs](math_refs)
 
 ## Libs
 
 - [OPENCV 安装](opencv_install)
+- [MRPT 安装](mrpt_install)
+- [ROS 安装](ros_install)
+- [Eigen vs Matlab](eigen_vs_matlab)
+- [Glog 说明](glog)
 
 ## CMake
 
@@ -32,23 +30,14 @@ Welcome to the skills_map wiki!
 - [Linux 下串口和串口驱动](ttyusb)
 - [Linux 下安装 minicom](minicom_install)
 
-## Eigen
-
-- [Eigen vs Matlab](eigen_vs_matlab)
-
-## Glog
-
-- [Glog 说明](glog)
-
-## Markdown
-
-- [Markdown 语法](mathjax_cmdeditor)
-- [Markdown(GFM)](markdown(GFM))
-
 ## 版本管理
 
 - [Git](git)
 
 - [SVN](svn)
 
-## 
+## 文本编辑
+
+- [Vim](vim_command)
+- [Markdown 语法](mathjax_command)
+- [Markdown(GFM)](markdown(GFM))
