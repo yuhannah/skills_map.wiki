@@ -328,3 +328,7 @@ git checkout -b branch_name tag_name
 - TST-BC——已完成的测试项目
 - TST-SUS——被搁置的测试项目
 - TST-ING——正在进行的测试项目
+
+
+gitk 用于查看当前分支的所有commit和合并情况。但是不能同时查看不同分支的拆分情况。
+git merge-base ID1 ID2 # 用于查看两个分支的最近的母commit
