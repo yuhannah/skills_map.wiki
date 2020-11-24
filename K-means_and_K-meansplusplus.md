@@ -111,5 +111,7 @@ K-means++ 能显著的改善分类结果的最终误差。同时在速度和解�
 
 
 ## refs
+
 [1](BATS-Means.pdf) K-MEANS++:THE ADVANTAGES OF CAREFUL SEEDING 
+
 [2](2006-13.pdf) K-MEANS++:THE ADVANTAGES OF CAREFUL SEEDING 
