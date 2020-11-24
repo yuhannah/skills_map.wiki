@@ -15,3 +15,7 @@ NP-hard问题。不提供任何近似保证。
 1b. 选一个新中心ci，通过概率选择x点
 1c. 重复步骤1b，直到选择k个中心
 2-4. 继续标准k-means算法
+
+## refs
+[1](BATS-Means.pdf) K-MEANS++:THE ADVANTAGES OF CAREFUL SEEDING 
+[2](2006-13.pdf) K-MEANS++:THE ADVANTAGES OF CAREFUL SEEDING 
