@@ -1,3 +1,5 @@
+Eigen::Vector或者Eigen::Matrix<type,Dynamic,1>能与std::vector直接转换。
+Eigen::Matrix<type,row,col>不知道如何与std::vector直接转换。但可以先转换成Eigen::Vector。
 ```c++
 void test()
 {
@@ -31,6 +33,21 @@ void test()
     //from the eigen matrix to the std vector
     std::vector<float> v5(&v4[0], v4.data() + v4.cols() * v4.rows());
     for (auto &it : v5) {
+        cout << it << ",";
+    }
+    cout << endl;
+
+    //from v1 to an eigen matrix
+    Eigen::Matrix2f v6 = Eigen::Map<Eigen::Matrix2f, Eigen::Unaligned>(v2.data(), 2, 2);
+    Eigen::Matrix2Xf v66 = Eigen::Map<Eigen::Matrix2Xf, Eigen::Unaligned>(
+            const_cast<float*>(&v1[0]), 2, (v1.size() / 2));
+
+    //from eigen matrix to eigen vector
+    Eigen::VectorXf v7 = Eigen::Map<Eigen::VectorXf>(v6.data(), v6.size()/*v6.cols() * v6.rows()*/);
+
+    //from the eigen matrix to the std vector
+    std::vector<float> v8(&v7[0], v7.data() + v7.cols() * v7.rows());
+    for (auto &it : v8) {
         cout << it << ",";
     }
     cout << endl;
