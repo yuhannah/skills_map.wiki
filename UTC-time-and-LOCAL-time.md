@@ -163,8 +163,11 @@ W 2021-03-19 10:02:05.98095948 2747 SlamActor.cpp:2094  YUH: LOCAL time = 2021 y
 
 
 ```c++
-/* Identifier for system-wide realtime clock.  */
+/* Identifier for system-wide realtime clock.  
+   系统实时时间,随系统实时时间改变而改变,即从UTC1970-1-1 0:0:0开始计时,
+   中间时刻如果系统时间被用户改成其他,则对应的时间相应改变 */
 # define CLOCK_REALTIME			0
-/* Monotonic system-wide clock.  */
+/* Monotonic system-wide clock. 
+   从系统启动这一刻起开始计时,不受系统时间被用户改变的影响 */
 # define CLOCK_MONOTONIC		1
 ```
