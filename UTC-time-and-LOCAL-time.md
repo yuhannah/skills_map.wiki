@@ -1,0 +1,85 @@
+# in mrpt, test datetime.h
+接口代码：
+```c++
+mrpt::system::TTimeStamp  mrpt::system::getCurrentTime( )
+{
+#ifdef MRPT_OS_WINDOWS
+    FILETIME		t;
+    GetSystemTimeAsFileTime(&t);
+    return (((uint64_t)t.dwHighDateTime) << 32) | ((uint64_t)t.dwLowDateTime);
+#elif defined(MRPT_OS_APPLE)
+
+    /* Jerome Monceaux 2011/03/08: bilock@gmail.com
+     * comment the next line because it does not compile
+     * under snow osx and an exception was thrown systematically
+     */
+    struct timeval tv;
+    timespec  tim;
+
+    gettimeofday(&tv, NULL);
+    tim.tv_sec = tv.tv_sec;
+    tim.tv_nsec = tv.tv_usec*1000;
+
+    return time_tToTimestamp( tim.tv_sec ) + tim.tv_nsec/100;
+#else
+    timespec  tim;
+    clock_gettime(CLOCK_REALTIME, &tim); /// 这里的区别，此处使用 CLOCK_REALTIME
+
+    return time_tToTimestamp( tim.tv_sec ) + tim.tv_nsec/100;
+#endif
+}
+mrpt::system::TTimeStamp  mrpt::system::getCurrentLocalTime()
+{
+#ifdef MRPT_OS_WINDOWS
+    FILETIME		tt,t;
+    GetSystemTimeAsFileTime(&tt);
+    FileTimeToLocalFileTime(&tt,&t);
+
+    return (((uint64_t)t.dwHighDateTime) << 32) | ((uint64_t)t.dwLowDateTime);
+#elif defined(MRPT_OS_APPLE)
+    // See: http://www.wand.net.nz/~smr26/wordpress/2009/01/19/monotonic-time-in-mac-os-x/
+    THROW_EXCEPTION("to do")
+#else
+    timespec  tim;
+    clock_gettime(CLOCK_REALTIME, &tim); /// 这里的区别，此处使用 CLOCK_REALTIME
+
+    time_t  tt;
+    struct tm * timeinfo;
+    time(&tt);
+    timeinfo = localtime( &tt );
+
+    return time_tToTimestamp( mktime(timeinfo) ) + tim.tv_nsec/100;
+#endif
+}
+```
+测试代码：
+```c++
+auto timeUTC = mrpt::system::getCurrentTime();
+YUH_WARN << "     getCurrentTime = " << timeUTC;
+mrpt::system::TTimeParts timeParts;
+mrpt::system::timestampToParts(timeUTC, timeParts, false);
+YUH_WARN << "  UTC time = " << (unsigned int)timeParts.year << " year " << (unsigned int)timeParts.month << " month " << (unsigned int)timeParts.day << " day " << (unsigned int)timeParts.hour << " hour " << (unsigned int)timeParts.minute << " minute " << timeParts.second << " second " << (unsigned int)timeParts.day_of_week << " dayOfWeek" << endl;
+auto timeLocal = mrpt::system::getCurrentLocalTime();
+YUH_WARN << "getCurrentLocalTime = " << timeLocal;
+mrpt::system::timestampToParts(timeLocal, timeParts, true);
+YUH_WARN << "LOCAL time = " << (unsigned int)timeParts.year << " year " << (unsigned int)timeParts.month << " month " << (unsigned int)timeParts.day << " day " << (unsigned int)timeParts.hour << " hour " << (unsigned int)timeParts.minute << " minute " << timeParts.second << " second " << (unsigned int)timeParts.day_of_week << " dayOfWeek" << endl;
+```
+测试结果：
+```ini
+W 2021-03-19 09:51:34.973664606 2681 SlamActor.cpp:2087  YUH:      getCurrentTime = 132605922949736608
+W 2021-03-19 09:51:34.973757356 2681 SlamActor.cpp:2090  YUH:   UTC time = 2021 year 3 month 19 day 1 hour 51 minute 34.9737 second 6 dayOfWeek
+W 2021-03-19 09:51:34.973992148 2681 SlamActor.cpp:2092  YUH: getCurrentLocalTime = 132605922949738865
+W 2021-03-19 09:51:34.974144106 2681 SlamActor.cpp:2094  YUH: LOCAL time = 2021 year 3 month 19 day 9 hour 51 minute 34.9739 second 6 dayOfWeek
+
+```
+现象的结论：
+使用 `clock_gettime(CLOCK_REALTIME, &tim);` 对应的参数为 `CLOCK_REALTIME` ，结果显示UTC时间与当前格林尼治时间GMT相同，LOCAL时间与北京时间相同，两者的区别在于北京时间比GMT时间多8小时时差。
+
+
+
+```c++
+/* Identifier for system-wide realtime clock.  */
+# define CLOCK_REALTIME			0
+/* Monotonic system-wide clock.  */
+# define CLOCK_MONOTONIC		1
+```
