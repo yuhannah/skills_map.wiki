@@ -161,6 +161,32 @@ W 2021-03-19 10:02:05.98095948 2747 SlamActor.cpp:2094  YUH: LOCAL time = 2021 y
   - LOCAL时间与北京时间相同
   - 两者的区别在于UTC时间的起点为1970年1月1日，时长为程序运行时间，而LOCAL时间为当前时区的时间
 
+### 测试 clock_gettime() 和 time() 
+接口代码：
+```c++
+timespec  tim;
+clock_gettime(CLOCK_REALTIME, &tim);
+YUH_WARN << "clock_gettime(CLOCK_REALTIME)  tim.tv_sec = " << tim.tv_sec << " tim.tv_nsec = " << tim.tv_nsec << endl;
+clock_gettime(CLOCK_MONOTONIC, &tim);
+YUH_WARN << "clock_gettime(CLOCK_MONOTONIC)  tim.tv_sec = " << tim.tv_sec << " tim.tv_nsec = " << tim.tv_nsec << endl;
+time_t time3 = time(NULL);
+YUH_WARN << "                                    time() = " << time3 << endl;
+```
+测试结果：
+```ini
+W 2021-03-19 11:38:06.322630862 2943 SlamActor.cpp:2083  YUH: clock_gettime(CLOCK_REALTIME)  tim.tv_sec = 1616125086 tim.tv_nsec = 322615695
+W 2021-03-19 11:38:06.322895987 2943 SlamActor.cpp:2085  YUH: clock_gettime(CLOCK_MONOTONIC)  tim.tv_sec = 9443 tim.tv_nsec = 134544418
+W 2021-03-19 11:38:06.323008279 2943 SlamActor.cpp:2087  YUH:                                     time() = 1616125086
+```
+现象的结论：
+- 使用 `clock_gettime(CLOCK_REALTIME, &tim);` 对应的参数为 `CLOCK_REALTIME` ，结果显示：
+  - 秒的数据与使用 `time(NULL);` 接口获取的秒相同
+- 使用 `clock_gettime(CLOCK_MONOTONIC, &tim);` 对应的参数为 `CLOCK_MONOTONIC` ，结果显示：
+  - 没有相同的部分
+- 使用 `time(NULL);` 对应的参数为 `NULL` ，结果显示：
+  - 秒的数据与使用 `clock_gettime(CLOCK_REALTIME, &tim);`  接口获取的秒相同
+-  `clock_gettime(CLOCK_REALTIME, &tim);` 接口的精度最高，为ns级
+-  `time(NULL);`  接口的精度最低，为s级
 
 ```c++
 /* Identifier for system-wide realtime clock.  
