@@ -179,6 +179,40 @@ git reset --hard [commit]
 
 Sometimes it may be a good idea to exclude files from being tracked with Git. This is typically done in a special file named `.gitignore`. You can find helpful templates for `.gitignore` files at [github.com/github/gitignore](https://github.com/github/gitignore).
 
+### 将已经添加到git中的文件再添加gitignore文件进行文件过滤
+
+1.为避免冲突先同步下远程仓库
+
+```shell
+git pull
+```
+
+2.在本地项目目录下清除缓存
+
+```shell
+git rm -r --cached .
+```
+
+3.新建/修改.gitignore文件
+
+4.再次Add所有文件
+
+```shell
+git add .
+```
+
+5.再次添加commit
+
+```shell
+git commit -m "add ignore"
+```
+
+6.最后提交到远程仓库
+
+```shell
+git push
+```
+
 ## 同步更改 Synchronize changes
 
 Synchronize(同步) your local repository with the remote repository on GitHub.com
