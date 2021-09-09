@@ -65,6 +65,12 @@ ENDIF(UNIX)
 
 ## 编译MRPT源码
 
+```
+mkdir build
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=/home/yu/sources/mrpt/build
+make -j8
+```
 ## 新建测试工程
 
 1.新建目录test
@@ -103,9 +109,11 @@ endif(MRPT_FOUND)
 mkdir build
 ```
 
-## cmake命令
+## 编译运行测试代码
 
 ```
-cmake .. -DCMAKE_INSTALL_PREFIX=/home/yu/sources/mrpt/build
+cmake .. 
+make -j8
+./test
 ```
 
