@@ -25,7 +25,6 @@ Welcome to the skills_map wiki!
 ## Linux
 
 - [Linux 下常用命令](linux_command)
-
 - [Linux 下创建/删除软链接](soft_link)
 - [Linux 下添加/删除源（以 Git 为例）](add_ppa)
 - [Linux 下串口和串口驱动](ttyusb)
@@ -34,7 +33,6 @@ Welcome to the skills_map wiki!
 ## 版本管理
 
 - [Git](git)
-
 - [SVN](svn)
 
 ## 文本编辑
