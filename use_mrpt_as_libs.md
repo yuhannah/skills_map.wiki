@@ -2,9 +2,14 @@
 
 ## 下载MRPT源码
 
-## 修改MRPTcmake文件
+## 修改MRPT两个cmake文件
 
 1.script_create_MRPTConfig.cmake
+该文件产生MRPTConfig.cmake文件，定义了MRPT的源文件路径、头文件路径、二进制文件路径、配置文件路径等。
+最前面是默认值。
+随后分WIN和UNIX。
+UNIX又分默认安装和自定义安装。
+本例属于自定义安装。
 
 ```
 SET(THE_MRPT_SOURCE_DIR "${MRPT_SOURCE_DIR}")
