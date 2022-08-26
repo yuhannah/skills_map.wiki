@@ -220,3 +220,6 @@ sudo apt-get install ros-indigo-pose-cov-ops
 sudo apt-get install ros-kinetic-mrpt-navigation
 ```
 
+补充：ubuntu自带opencv2.4.9，ros自带opencv3.3.1。编译链接想用3.3.1，做了如下操作。
+1.~/.bashrc  添加export PKG_CONFIG_PATH=/opt/ros/kinetic/lib/x86_64-linux-gnu/pkgconfig
+export LD_LIBRARY_PATH=/opt/ros/kinetic/lib/x86_64-linux-gnu
