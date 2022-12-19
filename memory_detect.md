@@ -14,7 +14,9 @@
 
 ## 下载安装
 
-在官网 (https://valgrind.org/)下载最新源码：`valgrind-3.20.0.tar.bz2`
+在官网 (https://valgrind.org/)
+
+下载最新源码：`valgrind-3.20.0.tar.bz2`
 
 我安装了2次，第一次放在/opt目录，安装失败了，后来放在/home/tools目录下，安装成功了。可能是/opt目录需要权限。
 
