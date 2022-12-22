@@ -52,3 +52,7 @@ Welcome to the skills_map wiki!
 
 - [内存检测](memory_detect)
 - [性能检测](performance)
+
+## CLion
+
+- [说明书](clion_help)
