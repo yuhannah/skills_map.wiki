@@ -1,5 +1,21 @@
 # ROS 的编译和 cmake 的编译
 
+ROS官网
+
+https://www.ros.org/
+
+ROS的catkin编译指导
+
+https://wiki.ros.org/catkin/Tutorials
+
+ROS的catkin的CMakeLists.txt
+
+https://wiki.ros.org/catkin/CMakeLists.txt
+
+https://docs.ros.org/en/groovy/api/catkin/html/dev_guide/generated_cmake_api.html#catkin-package
+
+https://answers.ros.org/question/58498/what-is-the-purpose-of-catkin_depends/
+
 ## ROS 的编译
 
 ```
