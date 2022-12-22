@@ -60,3 +60,5 @@ Welcome to the skills_map wiki!
 ## ROS
 
 - [编译](ros_and_cmake)
+
+- [编译命令](catkin_package)
