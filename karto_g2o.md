@@ -80,7 +80,7 @@ make
 </package>
 ```
 
-3.在g2o的CMakeLists.txt中添加catkin
+3.在g2o的`CMakeLists.txt`中添加catkin
 
 ```
 project(g2o)
@@ -100,9 +100,9 @@ include_directories(${catkin_INCLUDE_DIRS})
 catkin_package()
 ```
 
-4.删除catkin_ws/src/下原有的CMakeLists.txt
+4.删除`catkin_ws/src/`下原有的`CMakeLists.txt`
 
-5.生成新的CMakeLists.txt
+5.生成新的`CMakeLists.txt`
 
 ```
 cd ~/catkin_ws/src
@@ -110,7 +110,7 @@ rm -rf CMakeLists.txt
 catkin_init_workspace
 ```
 
-6.删除catkin_ws/build catkin_ws/devel 下原有的编译结果
+6.删除`catkin_ws/build` `catkin_ws/devel` 下原有的编译结果
 
 7.编译，仅编译g2o包，切指定eigen3目录
 
@@ -123,7 +123,7 @@ catkin_make -DCATKIN_WHITELIST_PACKAGES="g2o" -DEIGEN3_INCLUDE_DIR=/usr/include/
 
 主要流程：
 
-1.在g2o的cmake_modules/修改FindEigen3.cmake文件，添加指定头文件路径
+1.在g2o的`cmake_modules/`修改`FindEigen3.cmake`文件，添加指定头文件路径
 
 ```
 set(EIGEN3_INCLUDE_DIR "/usr/include/eigen3")
@@ -137,7 +137,7 @@ set(EIGEN3_INCLUDE_DIR "/usr/include/eigen3")
 catkin_make -DCATKIN_WHITELIST_PACKAGES="open_karto;slam_karto;sparse_bundle_adjustment;g2o"
 ```
 
-这里有个问题，如果将第1条的指定路径，放在cmake命令中执行，那g2o能找到eigen3，但是其他库找不到eigen3.原因不明。
+这里有个问题，如果将第1条的指定路径，放在cmake命令中执行，那g2o能找到eigen3，但是其他库找不到eigen3，原因不明。
 
 4.清空编译内容，重新编译，删除第1条的设置指定路径，在cmake命令中执行，所有库都能正常找到eigen3了
 
@@ -149,7 +149,7 @@ catkin_make -DCATKIN_WHITELIST_PACKAGES="open_karto;slam_karto;sparse_bundle_adj
 
 主要流程：
 
-1.将第四条的修改搬到Thirdparty/中，修改对应的g2o的CMakeLists.txt，和添加package.xml
+1.将第四条的修改搬到`Thirdparty/`中，修改对应的g2o的`CMakeLists.txt`，和添加`package.xml`
 
 2.编译，在cmake命令中指定eigen3目录路径
 
@@ -167,7 +167,7 @@ make -j2
 
 主要流程：
 
-1.修改slam_karto的CMakeLists.txt，添加g2o
+1.修改slam_karto的`CMakeLists.txt`，添加g2o
 
 ```
 find_package(catkin REQUIRED
@@ -185,7 +185,7 @@ find_package(catkin REQUIRED
 )
 ```
 
-2.修改slam_karto的package.xml，添加g2o
+2.修改slam_karto的`package.xml`，添加g2o
 
 ```
 <package>
@@ -197,14 +197,16 @@ find_package(catkin REQUIRED
 3.清空编译内容，重新编译
 
 ```
-catkin_make -DCATKIN_WHITELIST_PACKAGES="open_karto;slam_karto;sparse_bundle_adjustment;g2o" -DEIGEN3_INCLUDE_DIR=/usr/include/eigen3
+catkin_make \
+-DCATKIN_WHITELIST_PACKAGES="open_karto;slam_karto;sparse_bundle_adjustment;g2o" \ 
+-DEIGEN3_INCLUDE_DIR=/usr/include/eigen3
 ```
 
 ## （八）用cmake编译带g2o的karto（有依赖关系，从第六条继续）
 
 主要流程：
 
-1.将第七条的修改搬到Thirdparty/中，修改对应的slam_karto的CMakeLists.txt和package.xml
+1.将第七条的修改搬到`Thirdparty/`中，修改对应的slam_karto的`CMakeLists.txt`和`package.xml`
 
 2.清空编译内容，重新编译
 
@@ -219,9 +221,9 @@ cmake .. \
 make
 ```
 
-3.添加g2o_solver.h/.cpp （来源网络slam_toolbox）
+3.添加`g2o_solver.h/.cpp` （来源网络slam_toolbox）
 
-4.在slam_karto中使用g2o_solver，并修改CMakeLists.txt （来源网络，暂时这么写，后续调整代码）
+4.在slam_karto中使用g2o_solver，并修改`CMakeLists.txt` （来源网络，暂时这么写，后续调整代码）
 
 ```
 add_executable(slam_karto src/slam_karto.cpp src/spa_solver.cpp src/g2o_solver.cpp)
@@ -236,11 +238,11 @@ set(CMAKE_CXX_STANDARD 14)
 
 5.清空编译内容，重新编译，出现问题
 
-/home/yu/sources/graph_slam/Thirdparty/slam_karto/src/g2o_solver.h : fatal error: g2o/core/sparse_optimizer.h: 没有那个文件或目录
+> /home/yu/sources/graph_slam/Thirdparty/slam_karto/src/g2o_solver.h : fatal error: g2o/core/sparse_optimizer.h: 没有那个文件或目录
 
-在CMakeLists.txt中添加g2o源码路径，从catkin中传递进去，给slam_karto使用
+在`CMakeLists.txt`中添加g2o源码路径，从catkin中传递进去，给slam_karto使用
 
-打印看 ${PROJECT_SOURCE_DIR}=/home/yu/sources/graph_slam/Thirdparty/g2o
+打印看 `${PROJECT_SOURCE_DIR}=/home/yu/sources/graph_slam/Thirdparty/g2o`
 
 ```
 include_directories(${catkin_INCLUDE_DIRS} ${EIGEN3_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR})
@@ -253,9 +255,9 @@ catkin_package(
 
 6.清空编译内容，重新编译，上述问题解决，新的问题出现
 
-/home/yu/sources/graph_slam/Thirdparty/g2o/g2o/core/g2o_core_api.h:13:24: fatal error: g2o/config.h: 没有那个文件或目录
+> /home/yu/sources/graph_slam/Thirdparty/g2o/g2o/core/g2o_core_api.h:13:24: fatal error: g2o/config.h: 没有那个文件或目录
 
-在CMakeLists.txt中添加g2o编译目录路径，从catkin中传递进去，给slam_karto使用。
+在`CMakeLists.txt`中添加g2o编译目录路径，从catkin中传递进去，给slam_karto使用。
 
 ```
 catkin_package(
@@ -266,30 +268,32 @@ catkin_package(
 )
 ```
 
-g2o/config.h只有在install后才会在头文件目录下。当前没有install，只有cmake，g2o/config.h文件在 build_pc/g2o/g2o/config.h， 手动添加目录。
+`g2o/config.h`只有在 install 后才会在头文件目录下。当前没有 install ，只有 cmake ，`g2o/config.h`文件在 `build_pc/g2o/g2o/config.h`， 手动添加目录。
 
 添加后catkin会产生warning，说文件目录放的位置不合理，暂时没有解决方案：
 
+```
 CMake Warning at /opt/ros/kinetic/share/catkin/cmake/catkin_package.cmake:418 (message):
   catkin_package() include dir '/home/yu/sources/graph_slam/build_pc/g2o'
   should be placed in the devel space instead of the build space
 Call Stack (most recent call first):
   /opt/ros/kinetic/share/catkin/cmake/catkin_package.cmake:102 (_catkin_package)
   g2o/CMakeLists.txt:553 (catkin_package)
+```
 
 7.清空编译内容，重新编译，上述问题解决，新的问题出现
 
-/home/yu/sources/graph_slam/Thirdparty/g2o/g2o/core/base_fixed_sized_edge.h:38:40: fatal error: ceres/internal/fixed_array.h: 没有那个文件或目录
+> /home/yu/sources/graph_slam/Thirdparty/g2o/g2o/core/base_fixed_sized_edge.h:38:40: fatal error: ceres/internal/fixed_array.h: 没有那个文件或目录
 
 产生问题的地方如下所示：
 
-在g2o/CMakeLists.txt中，设置变量 G2O_USE_VENDORED_CERES=ON，表示用g2o自带的ceres。
+在`g2o/CMakeLists.txt`中，设置变量 `G2O_USE_VENDORED_CERES=ON`，表示用g2o自带的ceres。
 
 ```
 set(G2O_USE_VENDORED_CERES ON CACHE BOOL "Use vendored Ceres from g2o/EXTERNAL/ceres")
 ```
 
-在g2o/EXTERNAL/CMakeLists.txt中，由于变量 G2O_USE_VENDORED_CERES=true，添加 ceres 目录下的文件进行编译。
+在`g2o/EXTERNAL/CMakeLists.txt`中，由于变量 `G2O_USE_VENDORED_CERES=true`，添加 ceres 目录下的文件进行编译。
 
 ```
 if(G2O_USE_VENDORED_CERES)
@@ -297,7 +301,7 @@ if(G2O_USE_VENDORED_CERES)
 endif()
 ```
 
-在g2o/core/CMakeLists.txt中，由于变量 G2O_USE_VENDORED_CERES=true，用命令 target_compile_definitions() 定义了一个宏 G2O_USE_VENDORED_CERES 给代码使用。
+在`g2o/core/CMakeLists.txt`中，由于变量 `G2O_USE_VENDORED_CERES=tru`e，用命令 `target_compile_definitions()` 定义了一个宏 `G2O_USE_VENDORED_CERES` 给代码使用。
 
 ```
 if(G2O_USE_VENDORED_CERES)
@@ -309,7 +313,7 @@ else()
 endif()
 ```
 
-代码中，比如 g2o/g2o/core/base_fixed_sized_edge.h 的头文件选择用g2o自带的，而不是本地安装的。
+代码中，比如 `g2o/g2o/core/base_fixed_sized_edge.h` 的头文件选择用g2o自带的，而不是本地安装的。
 
 ```
 #ifdef G2O_USE_VENDORED_CERES
@@ -319,18 +323,18 @@ endif()
 #endif
 ```
 
-最后这里产生的问题，编译发现没有定义变量 G2O_USE_VENDORED_CERES，于是找本地路径，而本地没有安装 ceres，于是找不到头文件。
+最后这里产生的问题，编译发现没有定义变量 `G2O_USE_VENDORED_CERES`，于是找本地路径，而本地没有安装 ceres，于是找不到头文件。
 
-从CMakeLists.txt看，是定义了 G2O_USE_VENDORED_CERES 的，应该找g2o自带的头文件，为什么没定义成功？？
+从`CMakeLists.txt`看，是定义了 `G2O_USE_VENDORED_CERES` 的，应该找g2o自带的头文件，为什么没定义成功？？
 
-测试了其他文件，target_compile_definitions() 的用法是正确的，能定义变量。
+测试了其他文件，`target_compile_definitions()` 的用法是正确的，能定义变量。
 
-当前的临时方案，是屏蔽代码中的if...else...，默认使用g2o自带的ceres。
+当前的临时方案，是屏蔽代码中的`if...else...`，默认使用g2o自带的ceres。
 
 
 8.清空编译内容，重新编译，上述问题临时解决，新的问题出现
 
-g2o未定义的引用
+> g2o未定义的引用
 
 就是说 g2o 的库没有链接到 slam_karto. 解决方案，将 g2o 编译生成的库文件通过 catkin_package() 传递给 slam_karto.
 
@@ -349,9 +353,9 @@ catkin_package(
 )
 ```
 
-这里又遇到问题，按照devel_pc中生成的g2o的库：libg2o_cli.so libg2o_core.so libg2o_csparse_extension.so 等，然后在 LIBRARIES 中添加 g2o_cli g2o_core g2o_csparse_extension 等等，报错找不到这些库。
+这里又遇到问题，按照`devel_pc`中生成的g2o的库：`libg2o_cli.so` `libg2o_core.so` `libg2o_csparse_extension.so` 等，然后在 `LIBRARIES` 中添加 `g2o_cli` `g2o_core` `g2o_csparse_extension` 等等，报错找不到这些库。
 
-查找CMakeLists.txt，发现 add_library() 定义的库名字叫：g2o_cli_library core csparse_extension 等。在 LIBRARIES 中添加这样的名字，编译通过。
+查找`CMakeLists.txt`，发现 `add_library()` 定义的库名字叫：`g2o_cli_library` `core` `csparse_extension` 等。在 `LIBRARIES` 中添加这样的名字，编译通过。
 
 编译通过。
 
