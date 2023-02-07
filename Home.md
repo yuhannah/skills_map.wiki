@@ -13,6 +13,7 @@ Welcome to the skills_map wiki!
 - [MRPT 安装](mrpt_install)
 - [ROS 安装](ros_install)
 - [Eigen vs Matlab](eigen_vs_matlab)
+- [Eigen多版本](eigen_version)
 - [Glog 说明](glog)
 
 ## CMake
