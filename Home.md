@@ -65,3 +65,5 @@ Welcome to the skills_map wiki!
 - [编译命令](catkin_package)
 
 - [ROS下编译G2O](karto_g2o)
+
+- [ROS工程编译说明](ros_catkin_make)
