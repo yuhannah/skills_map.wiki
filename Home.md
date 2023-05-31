@@ -20,6 +20,7 @@ Welcome to the skills_map wiki!
 
 - [ubuntu 下高版本 CMake 安装及软链接设置](cmake_install)
 - [CMake Practice](cmake_practice)
+- [CMake 依赖可视化工具](cmake_graphviz)
 - [在 MRPT G2O CERES 上应用 CMake](cmake_mrpt_g2o_ceres)
 - [学习 Makefile](https://blog.csdn.net/haoel/article/details/2886)
 
